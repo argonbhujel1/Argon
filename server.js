@@ -19,12 +19,19 @@ let messages = [];
 
 // ================= TELEGRAM =================
 function sendTelegram(text) {
-  if (!process.env.TELEGRAM_BOT || !process.env.TELEGRAM_CHAT_ID) return;
+  // FIX: correct env variable names
+  if (!process.env.BOT_TOKEN || !process.env.CHAT_ID) {
+    console.log("Telegram ENV missing");
+    return;
+  }
 
-  axios.post(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT}/sendMessage`, {
-    chat_id: process.env.TELEGRAM_CHAT_ID,
-    text: text
-  }).catch(err => console.log("Telegram error:", err.message));
+  axios.post(
+    `https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`,
+    {
+      chat_id: process.env.CHAT_ID,
+      text: text
+    }
+  ).catch(err => console.log("Telegram error:", err.message));
 }
 
 // ================= EMAIL =================
@@ -33,6 +40,9 @@ const transporter = nodemailer.createTransport({
   auth: {
     user: process.env.GMAIL_USER,
     pass: process.env.GMAIL_PASS
+  },
+  tls: {
+    rejectUnauthorized: false
   }
 });
 
@@ -54,7 +64,7 @@ app.post("/api/messages", async (req, res) => {
 
   messages.push(msg);
 
-  // EMAIL TO ADMIN
+  // ================= EMAIL =================
   try {
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
@@ -76,8 +86,14 @@ ${message}
     console.log("Email error:", e.message);
   }
 
-  // TELEGRAM ALERT
-  sendTelegram(`📩 ${name}\n${email}\n${subject}\n${priority}\n\n${message}`);
+  // ================= TELEGRAM ALERT =================
+  try {
+    sendTelegram(
+      `📩 New Contact Message\n\nName: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp}\nSubject: ${subject}\nPriority: ${priority}\n\nMessage:\n${message}`
+    );
+  } catch (err) {
+    console.log("Telegram send failed:", err.message);
+  }
 
   res.json({ success: true });
 });
@@ -88,16 +104,14 @@ app.get("/api/messages", (req, res) => {
 });
 
 // ================= AI (GROQ FREE) =================
-// ================= AI CHAT BOT =================
 app.post("/api/ai", async (req, res) => {
   const { message } = req.body;
 
   try {
-
     const response = await axios.post(
       "https://api.groq.com/openai/v1/chat/completions",
       {
-       model: "llama-3.1-8b-instant",
+        model: "llama-3.1-8b-instant",
         messages: [
           {
             role: "system",
@@ -125,14 +139,12 @@ Email: argonbhujel1@gmail.com
 Always reply professionally and short.
 `
           },
-
           {
             role: "user",
             content: message
           }
         ]
       },
-
       {
         headers: {
           "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
@@ -141,24 +153,18 @@ Always reply professionally and short.
       }
     );
 
-    const reply =
-      response.data.choices[0].message.content;
-
+    const reply = response.data.choices[0].message.content;
     res.json({ reply });
 
   } catch (err) {
-
-    console.log(
-      "AI ERROR:",
-      err.response?.data || err.message
-    );
+    console.log("AI ERROR:", err.response?.data || err.message);
 
     res.json({
-      reply:
-        "🤖 AI is temporarily unavailable."
+      reply: "🤖 AI is temporarily unavailable."
     });
   }
 });
+
 // ================= SOCKET.IO CHAT =================
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
