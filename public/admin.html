@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Argon Admin Panel</title>
+
+<style>
+body{
+  margin:0;
+  background:#0f172a;
+  color:white;
+  font-family:Poppins,sans-serif;
+}
+
+header{
+  padding:20px;
+  background:#111827;
+  border-bottom:1px solid #00d4ff;
+}
+
+h1{
+  margin:0;
+  color:#00d4ff;
+}
+
+.container{
+  padding:20px;
+}
+
+.card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.msg{
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  padding:10px 0;
+}
+
+.msg:last-child{
+  border:none;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#0f172a;
+  color:white;
+}
+
+button{
+  margin-top:10px;
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  background:#00d4ff;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+#chatMessages{
+  max-height:400px;
+  overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Argon Admin Panel</h1>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>📩 Contact Messages</h2>
+    <div id="messages"></div>
+  </div>
+
+  <div class="card">
+    <h2>💬 Live Chat</h2>
+
+    <div id="chatMessages"></div>
+
+    <input type="text" id="adminName" value="Admin">
+
+    <textarea id="adminMsg" placeholder="Reply message..."></textarea>
+
+    <button onclick="sendReply()">Send Reply</button>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io();
+
+async function loadMessages(){
+  const res = await fetch("/api/messages");
+  const data = await res.json();
+
+  const box = document.getElementById("messages");
+
+  box.innerHTML = "";
+
+  data.reverse().forEach(msg => {
+    box.innerHTML += `
+      <div class="msg">
+        <h3>${msg.name}</h3>
+
+        <p><b>Email:</b> ${msg.email}</p>
+
+        <p><b>Subject:</b> ${msg.subject || "N/A"}</p>
+
+        <p><b>Priority:</b> ${msg.priority || "Normal"}</p>
+
+        <p>${msg.message}</p>
+      </div>
+    `;
+  });
+}
+
+loadMessages();
+
+/* LIVE CHAT */
+
+socket.on("new-message", (msg)=>{
+  const div = document.createElement("div");
+
+  div.innerHTML = `
+    <p>
+      <b>${msg.name}:</b>
+      ${msg.message}
+    </p>
+  `;
+
+  document.getElementById("chatMessages").appendChild(div);
+});
+
+function sendReply(){
+  const name = document.getElementById("adminName").value;
+
+  const message = document.getElementById("adminMsg").value;
+
+  socket.emit("send-message", {
+    name,
+    message,
+    from:"admin"
+  });
+
+  document.getElementById("adminMsg").value = "";
+}
+</script>
+
+</body>
+</html>

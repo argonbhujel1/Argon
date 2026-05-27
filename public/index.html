@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Argon Bhujel | Portfolio</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ================= BACKGROUND ================= -->
+<div class="bg-animation"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+<!-- LIVE VISITORS -->
+<div class="visitor-box">
+  🟢 Live Visitors: <span id="visitors">1</span>
+</div>
+  <nav class="navbar">
+
+    <div class="logo">ARGON.</div>
+<div class="admin-status-inline">
+  <span id="adminDot" class="online"></span>
+  <span id="adminText">Admin Online</span>
+</div>
+    <ul class="nav-links">
+
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+      <!-- MESSAGE US BUTTON -->
+      <li><a href="#message_us">Message Us</a></li>
+<li><a href="https://www.facebook.com/share/1Fj6yYYL2k/" style="color:#00d4ff;font-weight:bold;">Visit FB </a></li>
+      <li><a href="/admin" style="color:#00d4ff;font-weight:bold;">Admin </a></li>
+    </ul>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </div>
+<button class="theme-toggle" onclick="toggleTheme()">
+  🌙
+</button>
+</div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+
+  <div class="hero-content reveal">
+
+    <h3>Hello, I'm</h3>
+
+    <h1>Argon Bhujel</h1>
+
+    <h2><span id="typing"></span></h2>
+
+    <p>
+      Full Stack Developer & ISP System Engineer from Nepal.
+      I create modern websites, networking systems,
+      ISP platforms, billing systems and automation tools.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="/download-resume" class="btn glow-btn">
+        <i class="fa-solid fa-download"></i>
+        Download Resume
+      </a>
+
+      <a href="resume.pdf" target="_blank" class="btn secondary-btn">
+        <i class="fa-solid fa-eye"></i>
+        View Resume
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-image reveal">
+
+    <div class="image-box">
+
+      <img src="https://i.ibb.co/q35w7wCQ/IMG-20250503-WA0004.jpg" alt="Profile">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about section" id="about">
+
+  <div class="section-title reveal">
+    <h2>About Me</h2>
+    <span></span>
+  </div>
+
+  <div class="about-container reveal">
+
+    <div class="glass-card">
+
+      <h3>Professional Introduction</h3>
+
+      <p>
+        I'm Argon Bhujel, a Full Stack Developer and ISP System Engineer based in Nepal.
+        I specialize in building modern web applications, ISP billing systems,
+        automation tools and scalable backend systems.
+      </p>
+
+    </div>
+<div class="glass-card">
+
+  <h3>What I Do</h3>
+
+  <div class="what-i-do-container">
+
+    <!-- WEB -->
+    <div class="what-card">
+      <i class="fa-solid fa-code"></i>
+      <h4>Web Development</h4>
+    </div>
+
+    <!-- ISP -->
+    <div class="what-card">
+      <i class="fa-solid fa-network-wired"></i>
+      <h4>ISP Systems</h4>
+    </div>
+
+    <!-- AUTOMATION -->
+    <div class="what-card">
+      <i class="fa-solid fa-robot"></i>
+      <h4>Automation Tools</h4>
+    </div>
+
+    <!-- SERVER -->
+    <div class="what-card">
+      <i class="fa-solid fa-server"></i>
+      <h4>Server Management</h4>
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="skills section" id="skills">
+
+  <div class="section-title reveal">
+    <h2>Skills</h2>
+    <span></span>
+  </div>
+
+  <div class="skills-container">
+
+    <!-- HTML -->
+    <div class="skill-card reveal">
+      <i class="fa-brands fa-html5"></i>
+
+      <h3>
+        HTML
+        <span>90%</span>
+      </h3>
+
+      <div class="progress">
+        <div class="progress-bar html-bar"></div>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="skill-card reveal">
+      <i class="fa-brands fa-css3-alt"></i>
+
+      <h3>
+        CSS
+        <span>85%</span>
+      </h3>
+
+      <div class="progress">
+        <div class="progress-bar css-bar"></div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <div class="skill-card reveal">
+      <i class="fa-brands fa-js"></i>
+
+      <h3>
+        JavaScript
+        <span>80%</span>
+      </h3>
+
+      <div class="progress">
+        <div class="progress-bar js-bar"></div>
+      </div>
+    </div>
+
+    <!-- REACT -->
+    <div class="skill-card reveal">
+      <i class="fa-brands fa-react"></i>
+
+      <h3>
+        React
+        <span>40%</span>
+      </h3>
+
+      <div class="progress">
+        <div class="progress-bar react-bar"></div>
+      </div>
+    </div>
+
+    <!-- NETWORKING -->
+    <div class="skill-card reveal">
+      <i class="fa-solid fa-network-wired"></i>
+
+      <h3>
+        Networking
+        <span>95%</span>
+      </h3>
+
+      <div class="progress">
+        <div class="progress-bar network-bar"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= PROJECTS ================= -->
+<section class="projects section" id="projects">
+
+  <div class="section-title reveal">
+    <h2>Projects</h2>
+    <span></span>
+  </div>
+
+  <div class="projects-container">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card reveal">
+
+      <img 
+        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"
+        alt="ISP Management System"
+      >
+
+      <div class="project-content">
+
+        <h3>ISP Management System</h3>
+
+        <p>
+          Billing, customer management, admin dashboard,
+          authentication and ISP automation system.
+        </p>
+
+        <a href="#" class="project-btn">
+          View Demo
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card reveal">
+
+      <img 
+        src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop"
+        alt="Football Game"
+      >
+
+      <div class="project-content">
+
+        <h3>Football Game</h3>
+
+        <p>
+          Interactive physics-based football game with smooth
+          animations and responsive controls.
+        </p>
+
+        <a href="#" class="project-btn">
+          View Demo
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card reveal">
+
+      <img 
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
+        alt="VS Code Web Editor"
+      >
+
+      <div class="project-content">
+
+        <h3>VS Code Web Editor</h3>
+
+        <p>
+          Browser-based coding editor with terminal support,
+          file system and live code execution.
+        </p>
+
+        <a href="#" class="project-btn">
+          View Demo
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= RESUME ================= -->
+<section class="section" id="resume">
+
+  <div class="section-title reveal">
+    <h2>Resume</h2>
+    <span></span>
+  </div>
+
+  <div class="about-container reveal">
+
+    <div class="glass-card">
+
+      <h3>My Resume</h3>
+
+      <p>
+        Download or view my complete resume including skills, experience and ISP systems knowledge.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="/download-resume" class="btn glow-btn">
+          <i class="fa-solid fa-download"></i>
+          Download Resume
+        </a>
+
+        <a href="resume.pdf" target="_blank" class="btn secondary-btn">
+          <i class="fa-solid fa-eye"></i>
+          View Resume
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services section" id="services">
+
+  <div class="section-title reveal">
+    <h2>Services</h2>
+    <span></span>
+  </div>
+
+  <div class="services-container">
+
+    <div class="service-card reveal">
+      <i class="fa-solid fa-code"></i>
+      <h3>Website Development</h3>
+    </div>
+
+    <div class="service-card reveal">
+      <i class="fa-solid fa-network-wired"></i>
+      <h3>Network Setup</h3>
+    </div>
+
+    <div class="service-card reveal">
+      <i class="fa-solid fa-server"></i>
+      <h3>ISP Solutions</h3>
+    </div>
+
+    <div class="service-card reveal">
+      <i class="fa-solid fa-pen-ruler"></i>
+      <h3>UI/UX Design</h3>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact section" id="contact">
+
+  <div class="section-title reveal">
+    <h2>Contact</h2>
+    <span></span>
+  </div>
+
+  <div class="contact-container reveal">
+
+    <div class="contact-card">
+      <i class="fa-solid fa-envelope"></i>
+      <h3>Email</h3>
+      <p>argonbhujel1@gmail.com</p>
+    </div>
+
+    <div class="contact-card">
+      <i class="fa-solid fa-phone"></i>
+      <h3>Phone</h3>
+      <p>+977 9712031505</p>
+    </div>
+
+    <div class="contact-card">
+      <i class="fa-brands fa-facebook"></i>
+
+      <h3>Facebook</h3>
+<a href="https://www.facebook.com/share/1Fj6yYYL2k/" target="_blank" class="fb-btn">
+  Visit Profile
+</a>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ================= MESSAGE US FORM (ADDED ONLY) ================= -->
+<section class="contact section" id="message_us">
+
+  <div class="message-us-box" style="margin-top:50px;">
+
+    <h2>Message Us</h2>
+<form id="contactForm">
+
+  <input type="text" id="name" placeholder="Your Name" required>
+
+  <input type="email" id="email" placeholder="Your Email" required>
+
+  <input type="text" id="whatsapp" placeholder="WhatsApp Number" required>
+
+  <!-- ✅ NEW: Subject -->
+<div class="subject-box">
+  <label>Subject</label>
+
+  <select id="subject" required>
+    <option value="">Select Subject</option>
+    <option value="General Inquiry">General Inquiry</option>
+    <option value="Website Issue">Website Issue</option>
+    <option value="Business Inquiry">Business Inquiry</option>
+    <option value="Support Request">Support Request</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+  <!-- ✅ NEW: Priority -->
+<div class="priority-box">
+  <label>Priority</label>
+
+  <select id="priority" required>
+    <option value="Normal">Normal</option>
+    <option value="Urgent">Urgent 🔴</option>
+  </select>
+</div>
+  <input type="text" id="address" placeholder="Address">
+
+  <textarea id="message" placeholder="Write your message..." required></textarea>
+
+  <button type="submit">Send Message</button>
+
+  <p id="status"></p>
+
+</form>
+
+  </div>
+
+</section>
+<!-- FLOATING CHAT BUTTON -->
+<div class="chat-bubble" onclick="openChat()">💬</div>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>Live Support</span>
+    <button onclick="closeChat()">✖</button>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <input type="text" id="chatName" placeholder="Your Name">
+    <textarea id="chatMsg" placeholder="Message" oninput="typing()"></textarea>
+
+    <button onclick="sendChat()">Send</button>
+    <p id="chatStatus"></p>
+  </div>
+</div>
+<!-- ARGON BOT -->
+<div class="bot-box" id="botBox" style="display:none;">
+  <div class="chat-header">
+    🤖 Ask Argon Bot
+    <button onclick="closeBot()">✖</button>
+  </div>
+
+  <div id="botMessages" style="padding:10px; height:200px; overflow:auto;"></div>
+
+  <input id="botInput" placeholder="Ask something..." />
+  <button onclick="sendBot()">Send</button>
+</div>
+
+<!-- BOT BUTTON -->
+<div class="chat-bubble" style="bottom:90px;" onclick="openBot()">
+  🤖
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2026 Argon Bhujel</p>
+</footer>
+
+<!-- ================= SCRIPT (ADDED ONLY) ================= -->
+<script>
+function openBot(){
+  document.getElementById("botBox").style.display = "block";
+}
+
+function closeBot(){
+  document.getElementById("botBox").style.display = "none";
+}
+
+/* ================= BOT (AI + FALLBACK) ================= */
+async function sendBot(){
+  const input = document.getElementById("botInput");
+  const msg = input.value.trim();
+  const box = document.getElementById("botMessages");
+
+  if(!msg) return;
+
+  // user message show
+  box.innerHTML += `<p><b>You:</b> ${msg}</p>`;
+  input.value = "";
+
+  // loading
+  const loading = document.createElement("p");
+  loading.id = "loadingMsg";
+  loading.innerHTML = "🤖 Thinking...";
+  box.appendChild(loading);
+
+  try {
+    // CALL YOUR SERVER AI
+    const res = await fetch("/api/ai", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ message: msg })
+    });
+
+    const data = await res.json();
+
+    // remove loading
+    document.getElementById("loadingMsg").remove();
+
+    // bot reply
+    box.innerHTML += `<p><b>Bot:</b> ${data.reply}</p>`;
+  }
+
+  catch(err){
+    // fallback if server down
+    document.getElementById("loadingMsg").remove();
+
+    let reply = "⚠️ AI offline mode";
+
+    const text = msg.toLowerCase();
+
+    if(text.includes("price")){
+      reply = "💰 Pricing depends on project. Contact admin.";
+    }
+    else if(text.includes("service")){
+      reply = "🛠 Web Dev, ISP Systems, Automation, Server Management.";
+    }
+    else if(text.includes("contact")){
+      reply = "📞 +977 9712031505 | 📧 argonbhujel1@gmail.com";
+    }
+    else if(text.includes("hello") || text.includes("hi")){
+      reply = "👋 Hello! I am Argon AI Assistant.";
+    }
+
+    box.innerHTML += `<p><b>Bot:</b> ${reply}</p>`;
+  }
+
+  box.scrollTop = box.scrollHeight;
+}
+</script>
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const whatsapp = document.getElementById("whatsapp").value;
+  const address = document.getElementById("address").value;
+  const message = document.getElementById("message").value;
+
+  const res = await fetch("/api/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name,
+      email,
+      message: `
+MESSAGE: ${message}
+WHATSAPP: ${whatsapp}
+ADDRESS: ${address}
+FROM: ${email}
+      `
+    })
+  });
+
+  const data = await res.json();
+
+  document.getElementById("status").innerText =
+    data.success ? "Message Sent Successfully 😄" : "Failed to send message";
+
+});
+
+</script>
+<script>
+const textArray = [
+  "Full Stack Developer",
+  "ISP System Engineer",
+  "Mikrotik Expert",
+  "Web Designer"
+];
+
+let index = 0;
+let charIndex = 0;
+let currentText = "";
+let isDeleting = false;
+
+function typeEffect() {
+  currentText = textArray[index];
+
+  if (isDeleting) {
+    document.getElementById("typing").innerHTML =
+      currentText.substring(0, charIndex--);
+  } else {
+    document.getElementById("typing").innerHTML =
+      currentText.substring(0, charIndex++);
+  }
+
+  let speed = isDeleting ? 60 : 100;
+
+  if (!isDeleting && charIndex === currentText.length) {
+    speed = 1200;
+    isDeleting = true;
+  } 
+  else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    index = (index + 1) % textArray.length;
+    speed = 300;
+  }
+
+  setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+</script>
+<script>
+function openChat(){
+  const box = document.getElementById("chatBox");
+  if(!box) return console.log("chatBox not found");
+
+  box.style.display = "flex";
+}
+
+function closeChat(){
+  document.getElementById("chatBox").style.display = "none";
+}
+</script>
+<script>
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.onclick = () => {
+  navLinks.classList.toggle("active");
+};
+</script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    whatsapp: document.getElementById("whatsapp").value,
+    subject: document.getElementById("subject").value,
+    priority: document.getElementById("priority").value,
+    address: document.getElementById("address").value,
+    message: document.getElementById("message").value
+  };
+
+  document.getElementById("status").innerText = "Sending...";
+
+  const res = await fetch("/api/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  if (result.success) {
+    document.getElementById("status").innerText = "Message sent ✔";
+    e.target.reset();
+  } else {
+    document.getElementById("status").innerText = "Failed ❌";
+  }
+});
+</script>
+<script>
+function setTheme(mode) {
+  document.body.classList.toggle("light", mode === "light");
+  localStorage.setItem("theme", mode);
+
+  document.querySelector(".theme-toggle").innerText =
+    mode === "light" ? "☀️" : "🌙";
+}
+
+// toggle button
+function toggleTheme() {
+  let current = localStorage.getItem("theme") || "dark";
+  let newTheme = current === "dark" ? "light" : "dark";
+  setTheme(newTheme);
+}
+
+// auto detect system
+(function initTheme() {
+  let saved = localStorage.getItem("theme");
+
+  if (saved) {
+    setTheme(saved);
+  } else {
+    let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(isDark ? "dark" : "light");
+  }
+})();
+</script>
+<script>
+function setAdminStatus(isOnline){
+  const dot = document.getElementById("adminDot");
+  const text = document.getElementById("adminText");
+
+  if(isOnline){
+    dot.classList.add("online");
+    dot.classList.remove("offline");
+    text.innerText = "🟢 Admin Online";
+  }else{
+    dot.classList.add("offline");
+    dot.classList.remove("online");
+    text.innerText = "🔴 Admin Offline";
+  }
+}
+
+// demo logic (always online for now)
+setAdminStatus(true);
+
+// optional: auto toggle simulation
+setInterval(()=>{
+  setAdminStatus(true);
+}, 10000);
+</script>
+<script>
+const socket = io();
+
+/* OPEN / CLOSE */
+function openChat(){
+  document.getElementById("chatBox").style.display = "flex";
+}
+
+function closeChat(){
+  document.getElementById("chatBox").style.display = "none";
+}
+
+/* SEND MESSAGE */
+function sendChat(){
+  const name = document.getElementById("chatName").value;
+  const message = document.getElementById("chatMsg").value;
+
+  socket.emit("send-message", {
+    name,
+    message,
+    from: "user"
+  });
+
+  document.getElementById("chatMsg").value = "";
+}
+
+/* RECEIVE MESSAGE */
+socket.on("new-message", (msg) => {
+  const div = document.createElement("div");
+  div.innerHTML = `<p><b>${msg.name}:</b> ${msg.message}</p>`;
+  document.getElementById("chatBody").appendChild(div);
+});
+
+/* HISTORY */
+socket.on("chat-history", (msgs) => {
+  msgs.forEach(m => {
+    const div = document.createElement("div");
+    div.innerHTML = `<p><b>${m.name}:</b> ${m.message}</p>`;
+    document.getElementById("chatBody").appendChild(div);
+  });
+});
+
+/* TYPING */
+function typing(){
+  socket.emit("typing", { name: "User typing..." });
+}
+
+socket.on("typing", (data) => {
+  document.getElementById("chatStatus").innerText = data.name;
+});
+</script>
+<!-- WHATSAPP FLOATING BUTTON -->
+<a 
+href="https://wa.me/9779712031505?text=Hello%20Argon%20I%20need%20website%20support"
+class="whatsapp-float"
+target="_blank"
+>  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
